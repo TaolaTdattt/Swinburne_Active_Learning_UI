@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Active Learning Analytics - Swinburne Vietnam</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-brain"></i></span>
+                    <span class="logo-text">Swinburne AI<br><small>Active Learning</small></span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item active" data-target="dashboard">
+                        <a href="#" class="nav-link">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-target="video-analysis">
+                        <a href="#" class="nav-link">
+                            <i class="fa-solid fa-video"></i>
+                            <span>Video Analysis</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-target="reports">
+                        <a href="#" class="nav-link">
+                            <i class="fa-solid fa-file-contract"></i>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-target="settings">
+                        <a href="#" class="nav-link">
+                            <i class="fa-solid fa-gear"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <p>v1.0.0 (Pilot)</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar glass-panel">
+                <div class="search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Tìm kiếm sinh viên, khóa học...">
+                </div>
+                <div class="top-bar-right">
+                    <div class="class-selector">
+                        <select>
+                            <option value="cs101">CS101 - Advanced Computer Programming</option>
+                            <option value="ai201">AI201 - Intro to AI</option>
+                        </select>
+                        <select>
+                            <option value="slot1">Slot 1 (07:00) - 24/10</option>
+                            <option value="slot2">Slot 2 (09:30) - 24/10</option>
+                            <option value="slot3">Slot 3 (12:30) - 23/10</option>
+                        </select>
+                    </div>
+                    <div class="notification-wrapper">
+                        <button class="icon-btn notifications" id="notificationBtn">
+                            <i class="fa-regular fa-bell"></i>
+                        </button>
+                        <div class="notification-dropdown" id="notificationDropdown">
+                            <div class="dropdown-header">Thông báo</div>
+                            <div class="dropdown-body">
+                                <p class="empty-notif">Không có thông báo mới</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Pages -->
+            <div class="pages-container">
+                <!-- Dashboard Page -->
+                <section id="dashboard" class="page active">
+                    <div class="page-header">
+                        <h2>Class Overview: CS101</h2>
+                        <div class="date-picker">
+                            <i class="fa-regular fa-calendar"></i> Hôm nay, 24 Tháng 10
+                        </div>
+                    </div>
+                    
+                    <!-- Metrics -->
+                    <div class="metrics-grid">
+                        <div class="metric-card glass-panel">
+                            <div class="metric-icon" style="color: var(--color-success);"><i class="fa-solid fa-bullseye"></i></div>
+                            <div class="metric-info">
+                                <h3>Mức Độ Tập Trung</h3>
+                                <div class="metric-value">85% <span class="trend up"><i class="fa-solid fa-arrow-trend-up"></i> +5%</span></div>
+                            </div>
+                        </div>
+                        <div class="metric-card glass-panel">
+                            <div class="metric-icon" style="color: var(--color-primary);"><i class="fa-solid fa-hand"></i></div>
+                            <div class="metric-info">
+                                <h3>Giơ Tay Phát Biểu</h3>
+                                <div class="metric-value">42 <span class="trend up"><i class="fa-solid fa-arrow-trend-up"></i> +12</span></div>
+                            </div>
+                        </div>
+                        <div class="metric-card glass-panel">
+                            <div class="metric-icon" style="color: var(--color-warning);"><i class="fa-solid fa-users-rays"></i></div>
+                            <div class="metric-info">
+                                <h3>Thảo Luận Nhóm</h3>
+                                <div class="metric-value">Tốt <span class="trend neutral">-</span></div>
+                            </div>
+                        </div>
+                        <div class="metric-card glass-panel">
+                            <div class="metric-icon" style="color: var(--color-danger);"><i class="fa-solid fa-face-frown"></i></div>
+                            <div class="metric-info">
+                                <h3>Thiếu Tập Trung</h3>
+                                <div class="metric-value">8% <span class="trend down"><i class="fa-solid fa-arrow-trend-down"></i> -2%</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Charts & Layout -->
+                    <div class="dashboard-layout">
+                        <!-- Left Column: Charts -->
+                        <div class="dashboard-left">
+                            <div class="chart-container glass-panel">
+                                <div class="panel-header">
+                                    <h3>Engagement Over Time</h3>
+                                    <select id="engagementMetricFilter" class="metric-filter">
+                                        <option value="focus">Mức độ tập trung</option>
+                                        <option value="interaction">Mức độ tương tác</option>
+                                        <option value="discussion">Mức độ thảo luận</option>
+                                        <option value="handraise">Giơ tay phát biểu</option>
+                                    </select>
+                                </div>
+                                <div class="canvas-wrapper">
+                                    <canvas id="engagementChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Student List -->
+                        <div class="dashboard-right">
+                            <div class="student-list-container glass-panel" id="studentListContainer">
+                                <div class="panel-header">
+                                    <h3>Danh Sách Sinh Viên</h3>
+                                    <button class="btn-small">Xem tất cả</button>
+                                </div>
+                                <div class="list-legend">
+                                    <span>Chọn 1 SV để xem chi tiết</span>
+                                </div>
+                                <ul class="student-list" id="studentList">
+                                    <!-- Populated by JS -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Video Analysis Page -->
+                <section id="video-analysis" class="page">
+                    <div class="page-header">
+                        <h2>Live Video Analysis (Nhận diện AI)</h2>
+                        <div class="controls">
+                            <button class="btn btn-primary"><i class="fa-solid fa-play"></i> Bật Camera AI</button>
+                            <button class="btn btn-secondary"><i class="fa-solid fa-upload"></i> Tải Video</button>
+                        </div>
+                    </div>
+                    
+                    <div class="video-analysis-layout">
+                        <div class="video-player-container glass-panel">
+                            <!-- Placeholder for Video Player -->
+                            <div class="video-placeholder">
+                                <i class="fa-solid fa-video-slash fa-3x"></i>
+                                <p>Đang chờ kết nối Video...</p>
+                            </div>
+                            <div class="player-controls">
+                                <button class="icon-btn"><i class="fa-solid fa-pause"></i></button>
+                                <div class="timeline">
+                                    <div class="progress" style="width: 0%;"></div>
+                                </div>
+                                <span>Real-time Feed</span>
+                            </div>
+                        </div>
+                        
+                        <div class="live-feed-container glass-panel">
+                            <div class="panel-header">
+                                <h3>Logs Sự Kiện (Live)</h3>
+                                <span class="live-indicator"></span>
+                            </div>
+                            <div class="log-list" id="eventLog">
+                                <div class="log-item empty-log">
+                                    <span class="event info">Chưa có sự kiện nào.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Reports Page Placeholder -->
+                <section id="reports" class="page">
+                    <div class="page-header">
+                        <h2>Báo Cáo & Phân Tích (Reports)</h2>
+                    </div>
+                    <div class="glass-panel" style="padding: 4rem; text-align: center;">
+                        <i class="fa-solid fa-file-pdf fa-4x" style="color: var(--swinburne-red); margin-bottom: 1.5rem;"></i>
+                        <h3 style="margin-bottom: 0.5rem">Xuất báo cáo tự động</h3>
+                        <p style="color: var(--color-text-muted)">Tính năng xuất báo cáo đánh giá sinh viên (PDF/Excel) cho từng buổi học đang được phát triển.</p>
+                        <button class="btn btn-primary" style="margin-top: 2rem;">Tải Báo Cáo Mẫu</button>
+                    </div>
+                </section>
+
+                <!-- Settings Page Placeholder -->
+                <section id="settings" class="page">
+                    <div class="page-header">
+                        <h2>Cài Đặt Hệ Thống</h2>
+                    </div>
+                    <div class="glass-panel" style="padding: 4rem; text-align: center;">
+                        <i class="fa-solid fa-sliders fa-4x" style="color: var(--color-primary); margin-bottom: 1.5rem;"></i>
+                        <h3 style="margin-bottom: 0.5rem">Cấu hình Mô hình AI</h3>
+                        <p style="color: var(--color-text-muted)">Điều chỉnh độ nhạy, ngưỡng tin cậy (confidence threshold) cho các hành vi active learning.</p>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Overlay & Student Focus Panel -->
+    <div class="focus-overlay" id="focusOverlay"></div>
+    <aside class="student-focus-panel glass-panel" id="studentFocusPanel">
+        <div class="panel-header">
+            <h3>Chi tiết Sinh Viên</h3>
+            <button class="icon-btn close-focus" id="closeFocusBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="focus-content" style="margin-top: 1.5rem;">
+            <div class="focus-profile">
+                <div class="avatar" id="focusAvatar">SV</div>
+                <div class="focus-details">
+                    <h4 id="focusName">Tên Sinh Viên</h4>
+                    <p id="focusId">ID: 12345</p>
+                </div>
+            </div>
+            <div class="focus-stats">
+                <div class="stat-item">
+                    <span>Active Score</span>
+                    <strong id="focusScore" style="color: var(--color-success)">0</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Trạng thái</span>
+                    <strong id="focusStatus">Đang tập trung</strong>
+                </div>
+            </div>
+            <div class="focus-chart-wrapper">
+                <canvas id="studentFocusChart"></canvas>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Scripts -->
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
